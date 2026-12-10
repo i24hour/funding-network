@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/button-link";
 import { Mark } from "@/components/mark";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { nav, site } from "@/lib/site";
 import { cn } from "cn";
 
@@ -127,9 +128,18 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <p className="text-[0.72rem] tracking-[0.16em] text-bronze uppercase">
-              In partnership with {site.partner}
-            </p>
+            <div className="space-y-4">
+              <a
+                href={`mailto:${site.email}`}
+                className="block text-sm text-forest underline decoration-gold underline-offset-4"
+              >
+                {site.email}
+              </a>
+              <WhatsAppLink className="text-sm text-forest underline decoration-gold underline-offset-4" />
+              <p className="text-[0.72rem] tracking-[0.16em] text-bronze uppercase">
+                In partnership with {site.partner}
+              </p>
+            </div>
           </nav>
         </div>
       ) : null}

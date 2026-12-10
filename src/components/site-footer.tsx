@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mark } from "@/components/mark";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { nav, site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -35,6 +36,7 @@ export function SiteFooter() {
           >
             {site.email}
           </a>
+          <WhatsAppLink className="text-cream/80 underline decoration-gold/0 underline-offset-4 hover:text-gold hover:decoration-gold" />
           <p className="tracking-[0.16em] text-cream/70 uppercase">{site.domain}</p>
         </div>
       </div>
