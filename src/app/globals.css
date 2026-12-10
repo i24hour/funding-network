@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif;
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-serif);
+  --color-forest: #14352c;
+  --color-forest-deep: #0d241e;
+  --color-forest-lift: #1c493c;
+  --color-cream: #f3efe4;
+  --color-ivory: #f7f4ec;
+  --color-gold: #c5ae78;
+  --color-bronze: #6f5730;
+  --color-ink: #10261f;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --forest: #14352c;
+  --forest-deep: #0d241e;
+  --gold: #c5ae78;
+  --background: #f3efe4;
+  --foreground: #10261f;
+  --card: #f7f4ec;
+  --card-foreground: #10261f;
+  --popover: #f7f4ec;
+  --popover-foreground: #10261f;
+  --primary: #14352c;
+  --primary-foreground: #f3efe4;
+  --secondary: #e7e1d2;
+  --secondary-foreground: #14352c;
+  --muted: #e7e1d2;
+  --muted-foreground: #3c5248;
+  --accent: #c5ae78;
+  --accent-foreground: #10261f;
+  --destructive: #8d3b32;
+  --border: #ddd4c4;
+  --input: #ddd4c4;
+  --ring: #c5ae78;
+  --chart-1: #14352c;
+  --chart-2: #c5ae78;
+  --chart-3: #1c493c;
+  --chart-4: #6f5730;
+  --chart-5: #3c5248;
+  --radius: 0.125rem;
+  --sidebar: #f7f4ec;
+  --sidebar-foreground: #10261f;
+  --sidebar-primary: #14352c;
+  --sidebar-primary-foreground: #f3efe4;
+  --sidebar-accent: #e7e1d2;
+  --sidebar-accent-foreground: #14352c;
+  --sidebar-border: #ddd4c4;
+  --sidebar-ring: #c5ae78;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+    background: var(--forest-deep);
+  }
+  body {
+    @apply bg-cream text-ink antialiased;
+  }
+  ::selection {
+    background: #c5ae78;
+    color: #10261f;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+.display {
+  font-family: var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "SOFT" 15, "WONK" 0, "opsz" 144;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.pull {
+  font-family: var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 460;
+  font-style: italic;
+  font-variation-settings: "wght" 460, "SOFT" 40, "WONK" 0, "opsz" 72;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  background: var(--gold);
+}
+
+.letter-head {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .letter {
+    border: none !important;
+  }
+}
