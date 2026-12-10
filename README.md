@@ -19,7 +19,7 @@ The dev server listens on [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - **Thesis** — a letter on who we fund.
 - **Apply** — a short application. Review it, then send it from your own email to the partnership.
 
-Applications are composed in the browser and handed to the founder’s mail app. Nothing is stored on a server. The address is `hello@fundingnetwork.in`. Change it in `src/lib/site.ts` when the partnership inbox is ready.
+Applications are composed in the browser and handed to the founder’s mail app. Nothing is stored on a server. The address is `sitanshu@thefundingnetwork.in`. The phone number opens a WhatsApp chat. Both live in `src/lib/site.ts`.
 
 ## Stack
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/button-link";
 import { Eyebrow } from "@/components/eyebrow";
 import { Mark } from "@/components/mark";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { site } from "@/lib/site";
 
 const doors = [
@@ -328,6 +329,15 @@ export default function Home() {
             The application is a letter. It takes a few minutes. We read every
             one.
           </p>
+          <div className="mt-8 flex flex-col gap-3 text-base">
+            <a
+              href={`mailto:${site.email}`}
+              className="w-fit text-forest underline decoration-gold underline-offset-[6px]"
+            >
+              {site.email}
+            </a>
+            <WhatsAppLink className="w-fit text-forest underline decoration-gold underline-offset-[6px]" />
+          </div>
           <div className="mt-10">
             <ButtonLink href="/apply">Apply for funding</ButtonLink>
           </div>

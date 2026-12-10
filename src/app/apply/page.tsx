@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ApplyForm } from "@/components/apply-form";
 import { Eyebrow } from "@/components/eyebrow";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -54,7 +55,16 @@ export default function ApplyPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-12 text-[0.72rem] tracking-[0.16em] text-cream/70 uppercase">
+          <div className="mt-12 flex flex-col gap-3 text-sm">
+            <a
+              href={`mailto:${site.email}`}
+              className="w-fit text-cream/85 underline decoration-gold/40 underline-offset-4 hover:text-gold hover:decoration-gold"
+            >
+              {site.email}
+            </a>
+            <WhatsAppLink className="w-fit text-cream/85 underline decoration-gold/40 underline-offset-4 hover:text-gold hover:decoration-gold" />
+          </div>
+          <p className="mt-8 text-[0.72rem] tracking-[0.16em] text-cream/70 uppercase">
             {site.domain}
           </p>
         </div>
