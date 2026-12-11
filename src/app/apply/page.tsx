@@ -14,7 +14,7 @@ const notes = [
   {
     n: "01",
     title: "Send your application",
-    body: `Your submission opens in your email client, pre-filled and addressed to ${site.email}.`,
+    body: `Review your answers and submit them here. Wait for your confirmation before closing the page.`,
   },
   {
     n: "02",

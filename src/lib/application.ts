@@ -74,6 +74,14 @@ export function emptyApplication(): ApplicationInput {
   return { ...empty };
 }
 
+export function isApplicationInput(value: unknown): value is ApplicationInput {
+  if (!value || typeof value !== "object") return false;
+  return Object.keys(empty).every((key) => {
+    const field = (value as Record<string, unknown>)[key];
+    return typeof field === "string" && !field.includes("\0");
+  });
+}
+
 export function validateApplication(
   input: ApplicationInput,
 ):
@@ -110,6 +118,11 @@ export function validateApplication(
       "Tell us a bit more about your progress so far (at least a few sentences).";
   }
   if (!isAsk(input.ask)) errors.ask = "Please select how we can help.";
+
+  for (const key of Object.keys(empty) as FieldName[]) {
+    const limit = key === "building" || key === "done" ? 10000 : key === "website" ? 2048 : 320;
+    if (input[key].length > limit) errors[key] = `Please use at most ${limit} characters.`;
+  }
 
   if (
     Object.keys(errors).length > 0 ||

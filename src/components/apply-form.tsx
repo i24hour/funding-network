@@ -11,6 +11,7 @@ import {
   askCopy,
   asks,
   emptyApplication,
+  isApplicationInput,
   formatApplication,
   stageCopy,
   stages,
@@ -32,26 +33,52 @@ const proseClass =
 
 type Phase = "edit" | "review";
 
+const draftKey = "funding-network:application:v1";
+type Submission = "idle" | "sending" | "failed" | "sent";
+
 export function ApplyForm() {
   const [draft, setDraft] = useState<ApplicationInput>(emptyApplication);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [phase, setPhase] = useState<Phase>("edit");
   const [ready, setReady] = useState<ValidApplication | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const [sent, setSent] = useState(false);
+  const [submission, setSubmission] = useState<Submission>("idle");
+  const submissionId = useRef("");
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(draftKey) ?? "null");
+      if (typeof saved?.id === "string" && isApplicationInput(saved.draft)) {
+        queueMicrotask(() => {
+          if (submissionId.current) return;
+          submissionId.current = saved.id;
+          setDraft(saved.draft);
+        });
+      }
+    } catch {
+      // Private browsing may block tab storage.
+    }
+  }, []);
   const errorRef = useRef<HTMLDivElement>(null);
   const reviewRef = useRef<HTMLHeadingElement>(null);
   const formId = useId();
 
+  const received = submission === "sent";
   useEffect(() => {
     if (phase !== "review") return;
     reviewRef.current?.focus();
     reviewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [phase]);
+  }, [phase, received]);
 
   function update<K extends FieldName>(key: K, value: ApplicationInput[K]) {
     const next = { ...draft, [key]: value };
     setDraft(next);
+    submissionId.current = crypto.randomUUID();
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify({ id: submissionId.current, draft: next }));
+    } catch {
+      // Keep the in-memory draft usable even without storage.
+    }
     if (Object.keys(errors).length > 0) {
       const result = validateApplication(next);
       setErrors(result.ok ? {} : result.errors);
@@ -85,7 +112,7 @@ export function ApplyForm() {
     setErrors({});
     setReady(result.value);
     setCopyState("idle");
-    setSent(false);
+    setSubmission("idle");
     setPhase("review");
   }
 
@@ -99,10 +126,41 @@ export function ApplyForm() {
     }
   }
 
-  function sendLetter() {
-    if (!ready) return;
-    setSent(true);
-    window.location.href = applicationMailto(ready);
+  async function sendLetter() {
+    if (!ready || submission === "sending" || submission === "sent") return;
+    setSubmission("sending");
+    try {
+      const id = submissionId.current;
+      const response = await fetch("/api/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, application: ready }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok || (await response.json()).id !== id) {
+        throw new Error("Missing receipt");
+      }
+    } catch {
+      setSubmission("failed");
+      return;
+    }
+    setSubmission("sent");
+    try {
+      sessionStorage.removeItem(draftKey);
+    } catch {
+      // The database has already confirmed the submission.
+    }
+  }
+
+  if (submission === "sent") {
+    return (
+      <div role="status">
+        <h1 ref={reviewRef} tabIndex={-1} className="display scroll-mt-28 text-5xl text-forest">
+          Application received.
+        </h1>
+        <p className="mt-5">Thank you. We saved your application and will reply by email.</p>
+      </div>
+    );
   }
 
   if (phase === "review" && ready) {
@@ -111,10 +169,10 @@ export function ApplyForm() {
         headingRef={reviewRef}
         application={ready}
         copyState={copyState}
-        sent={sent}
+        submission={submission}
         onEdit={() => {
           setPhase("edit");
-          setSent(false);
+          setSubmission("idle");
         }}
         onCopy={copyLetter}
         onSend={sendLetter}
@@ -132,8 +190,8 @@ export function ApplyForm() {
           Apply for funding.
         </h1>
         <p className="mt-5 max-w-lg text-base leading-7 text-forest/75">
-          Your website is optional. Fill out the details below to generate your
-          application email to {site.email}.
+          Your website is optional. This tab keeps a draft when browser storage is available.
+          We receive your details only when you submit.
         </p>
       </div>
 
@@ -441,7 +499,7 @@ function Review({
   headingRef,
   application,
   copyState,
-  sent,
+  submission,
   onEdit,
   onCopy,
   onSend,
@@ -449,7 +507,7 @@ function Review({
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   application: ValidApplication;
   copyState: "idle" | "copied" | "failed";
-  sent: boolean;
+  submission: Submission;
   onEdit: () => void;
   onCopy: () => void;
   onSend: () => void;
@@ -467,8 +525,7 @@ function Review({
         Review your application.
       </h1>
       <p className="mt-5 max-w-lg text-base leading-7 text-forest/75">
-        Check your details below. Click send to open this in your email app, or
-        copy the text and email it directly to {site.email}.
+        Check your details below. When you submit, Funding Network will store your answers for review.
       </p>
 
       <article className="letter mt-10 border border-forest/15 bg-ivory">
@@ -545,9 +602,10 @@ function Review({
         <Button
           type="button"
           onClick={onSend}
+          disabled={submission === "sending"}
           className="h-12 rounded-none bg-forest px-8 text-[0.78rem] font-medium tracking-[0.16em] text-cream uppercase hover:bg-forest-lift"
         >
-          Send application
+          {submission === "sending" ? "Submitting…" : submission === "failed" ? "Retry submission" : "Submit application"}
         </Button>
         <Button
           type="button"
@@ -561,16 +619,19 @@ function Review({
           type="button"
           variant="ghost"
           onClick={onEdit}
+          disabled={submission === "sending"}
           className="h-12 rounded-none px-8 text-[0.78rem] font-medium tracking-[0.16em] text-forest uppercase hover:bg-forest/5"
         >
           Edit
         </Button>
       </div>
 
-      {sent ? (
-        <p className="mt-5 text-sm leading-6 text-forest/75" role="status">
-          Your email app should now be open with your application ready to send.
-          If it did not open, copy the text and send it directly to {site.email}.
+      {submission === "failed" ? (
+        <p className="mt-5 text-sm leading-6 text-destructive" role="alert">
+          We couldn’t confirm receipt. Your answers are still here. Retry or{" "}
+          <a className="underline" href={applicationMailto(application)}>
+            email your application to {site.email}
+          </a>.
         </p>
       ) : null}
       {copyState === "failed" ? (
