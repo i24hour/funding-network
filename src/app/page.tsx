@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/button-link";
 import { Eyebrow } from "@/components/eyebrow";
 import { Mark } from "@/components/mark";
+import { WhatsAppGroupCard } from "@/components/whatsapp-group-card";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { site } from "@/lib/site";
 
@@ -322,26 +323,34 @@ export default function Home() {
       </section>
 
       <section className="border-t border-forest/10 bg-cream">
-        <div className={`${wrap} py-24 md:py-36`}>
-          <Eyebrow>Get in touch</Eyebrow>
-          <h2 className="display mt-6 max-w-4xl text-[clamp(3rem,6vw,5.4rem)] text-pretty">
-            Building something real? Let&apos;s talk.
-          </h2>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-forest/80">
-            Our application takes just a few minutes, and we read every single
-            submission.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 text-base">
-            <a
-              href={`mailto:${site.email}`}
-              className="w-fit text-forest underline decoration-gold underline-offset-[6px]"
-            >
-              {site.email}
-            </a>
-            <WhatsAppLink className="w-fit text-forest underline decoration-gold underline-offset-[6px]" />
+        <div
+          className={`${wrap} grid gap-14 py-24 md:py-36 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,21rem)] lg:items-end`}
+        >
+          <div>
+            <Eyebrow>Get in touch</Eyebrow>
+            <h2 className="display mt-6 max-w-4xl text-[clamp(3rem,6vw,5.4rem)] text-pretty">
+              Building something real? Let&apos;s talk.
+            </h2>
+            <p className="mt-8 max-w-xl text-lg leading-8 text-forest/80">
+              Our application takes just a few minutes, and we read every single
+              submission.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 text-base">
+              <a
+                href={`mailto:${site.email}`}
+                className="w-fit text-forest underline decoration-gold underline-offset-[6px]"
+              >
+                {site.email}
+              </a>
+              <WhatsAppLink className="w-fit text-forest underline decoration-gold underline-offset-[6px]" />
+            </div>
+            <div className="mt-10">
+              <ButtonLink href="/apply">Apply for funding</ButtonLink>
+            </div>
           </div>
-          <div className="mt-10">
-            <ButtonLink href="/apply">Apply for funding</ButtonLink>
+
+          <div className="max-w-sm lg:max-w-none">
+            <WhatsAppGroupCard />
           </div>
         </div>
       </section>
