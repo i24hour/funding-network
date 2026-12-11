@@ -7,24 +7,24 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Apply",
   description:
-    "Write to Funding Network. A short application, read by the partnership, including a path to Nexus Venture Partners when the company belongs there.",
+    "Apply to Funding Network. Every submission is personally reviewed, with a direct path to Nexus Venture Partners for standout companies.",
 };
 
 const notes = [
   {
     n: "01",
-    title: "You send the note",
-    body: `It goes to ${site.email}, in your own email, with the letter already written.`,
+    title: "Send your application",
+    body: `Your submission opens in your email client, pre-filled and addressed to ${site.email}.`,
   },
   {
     n: "02",
-    title: "We read it",
-    body: "Every application. Silence is not the policy.",
+    title: "Direct review",
+    body: "We personally read every single application. No automated rejections.",
   },
   {
     n: "03",
-    title: "You hear back",
-    body: "A conversation, or a no. We do not add you to a newsletter.",
+    title: "Clear response",
+    body: "You will hear back with either an invitation to talk or a direct answer. No spam or mailing lists.",
   },
 ] as const;
 
@@ -35,10 +35,11 @@ export default function ApplyPage() {
         <div className="px-6 pt-32 pb-16 md:px-10 lg:sticky lg:top-16 lg:px-12 lg:pt-28 lg:pb-16">
           <Eyebrow tone="forest">Applications</Eyebrow>
           <p className="display mt-6 text-[clamp(2.6rem,4vw,3.8rem)]">
-            An application is a letter.
+            Tell us what you&apos;re building.
           </p>
           <p className="mt-6 max-w-sm text-base leading-7 text-cream/75">
-            Keep it plain. Tell us what exists. Tell us what you need.
+            Keep it clear and direct. Share what exists today and how we can
+            help.
           </p>
           <ol className="mt-12 space-y-8">
             {notes.map((note) => (

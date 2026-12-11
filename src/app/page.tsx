@@ -6,76 +6,76 @@ import { WhatsAppLink } from "@/components/whatsapp-link";
 import { site } from "@/lib/site";
 
 const doors = [
-  { n: "01", href: "/thesis", title: "The thesis", hint: "Who we fund" },
-  { n: "02", href: "/#path", title: "The path", hint: "How a read works" },
+  { n: "01", href: "/thesis", title: "Our thesis", hint: "Who we back" },
+  { n: "02", href: "/#path", title: "How it works", hint: "From application to funding" },
   { n: "03", href: "/#partnership", title: "Partnership", hint: "Nexus Venture Partners" },
 ] as const;
 
 const standards = [
   {
     n: "01",
-    title: "Visible work",
-    body: "A product, a customer, a prototype, or revenue. Something that exists outside a deck.",
+    title: "Real progress",
+    body: "A working product, early customers, a strong prototype, or initial revenue. We look for tangible execution, not just a slide deck.",
   },
   {
     n: "02",
-    title: "A founder who stays",
-    body: "Early is welcome. We back people who will still be in the company when the story gets quiet.",
+    title: "Relentless founders",
+    body: "We welcome young and first-time founders. We back builders with the conviction and grit to keep executing when things get difficult.",
   },
   {
     n: "03",
-    title: "Scale",
-    body: "Funding Network is built for outcomes that matter. The kind that can change a founder's life, and return capital with room to spare.",
+    title: "Category-defining scale",
+    body: "Funding Network is built for ambitious companies with the potential to define markets, create lasting value, and deliver venture-scale returns.",
   },
 ] as const;
 
 const nodes = [
   {
     title: "Founder",
-    body: "The person doing the work.",
+    body: "Building the product and driving execution.",
   },
   {
     title: "Funding Network",
-    body: "The read, and the door.",
+    body: "Direct review, mentorship, and investor access.",
   },
   {
     title: site.partner,
-    body: "The venture firm beside us.",
+    body: "Our venture capital partner for early-stage backing.",
   },
 ] as const;
 
 const steps = [
   {
     n: "01",
-    title: "Write",
-    body: "Tell us what you are building, what already exists, and what you need. Plain language is an advantage.",
+    title: "Apply",
+    body: "Tell us what you are building, what you have achieved so far, and what you need next. Clear, direct writing beats buzzwords.",
   },
   {
     n: "02",
-    title: "A real read",
-    body: "Every application is read by the partnership. The reply is a conversation, or a clear no.",
+    title: "Direct review",
+    body: "Every application is personally reviewed by our team. You will receive either an invitation to talk or a clear, respectful decision.",
   },
   {
     n: "03",
-    title: "Sit down",
-    body: "A working conversation. You keep the company. There is no panel and no demo-day clock.",
+    title: "Conversation",
+    body: "A focused working discussion with no pitch theater, no panels, and no unnecessary hoops.",
   },
   {
     n: "04",
-    title: "Introduce",
-    body: "A fit moves toward capital, and toward Nexus Venture Partners when the company belongs in that practice.",
+    title: "Funding path",
+    body: "When there is a strong fit, we connect you directly with venture capital and introduce you to Nexus Venture Partners.",
   },
 ] as const;
 
 const sectors = [
-  { name: "Applied intelligence", note: "Software that does a job" },
-  { name: "Financial infrastructure", note: "How money moves" },
-  { name: "Climate and energy", note: "The physical economy" },
-  { name: "Health", note: "Care, and the systems around it" },
-  { name: "Commerce", note: "Buying as a habit" },
-  { name: "Builder tools", note: "For people who ship" },
-  { name: "Industrial software", note: "How operations run" },
-  { name: "Consumer", note: "Products used every day" },
+  { name: "Applied AI", note: "Intelligent software solving real problems" },
+  { name: "Fintech", note: "Modern financial infrastructure" },
+  { name: "Climate & Energy", note: "Sustainable industrial systems" },
+  { name: "Healthcare", note: "Better care and clinical tools" },
+  { name: "Commerce", note: "Next-generation retail and marketplaces" },
+  { name: "Developer Tools", note: "Software built for engineers" },
+  { name: "Enterprise SaaS", note: "Workflows that power modern teams" },
+  { name: "Consumer", note: "Products people love using every day" },
 ] as const;
 
 const wrap = "mx-auto w-full max-w-6xl px-6 md:px-10";
@@ -97,7 +97,7 @@ export default function Home() {
               <span className="block">Network</span>
             </h1>
             <p className="mt-8 max-w-md text-lg leading-8 text-cream/88">
-              Connect with venture capital investors.
+              Connecting ambitious founders with venture capital.
             </p>
             <hr className="rule mt-8 max-w-sm" />
             <p className="mt-6 max-w-sm text-[1.02rem] leading-7 text-gold">
@@ -111,13 +111,13 @@ export default function Home() {
 
         <div className="relative flex flex-col justify-between gap-14 bg-cream px-6 pt-14 pb-14 text-forest md:px-10 lg:px-12 lg:pt-32 lg:pb-16">
           <div>
-            <Eyebrow>Open for founders</Eyebrow>
+            <Eyebrow>Now accepting applications</Eyebrow>
             <p className="display mt-6 max-w-sm text-[clamp(2.6rem,4vw,3.7rem)]">
-              Bring the work.
+              Show us what you&apos;re building.
             </p>
             <p className="mt-5 max-w-sm text-[1.05rem] leading-7 text-forest/80">
-              A short application. A real read. Where there is a fit, an
-              introduction to capital, and to {site.partner}.
+              A short application reviewed directly by our team. When there is a
+              strong fit, we connect you to venture capital and {site.partner}.
             </p>
           </div>
           <div>
@@ -160,14 +160,15 @@ export default function Home() {
 
       <section id="practice" className="bg-ivory">
         <div className={`${wrap} py-24 md:py-32`}>
-          <Eyebrow>The practice</Eyebrow>
+          <Eyebrow>What we look for</Eyebrow>
           <h2 className="display mt-6 max-w-4xl text-[clamp(2.6rem,5.2vw,4.6rem)] text-pretty">
             We back founders who are already building.
           </h2>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-forest/80">
-            Funding Network is a founder community for people building companies
-            that can carry venture capital. We are partnered with {site.partner}.
-            Youth is welcome here. The work is what we fund.
+            Funding Network is a founder community dedicated to young
+            entrepreneurs building high-growth companies. In partnership with{" "}
+            {site.partner}, we provide a direct path to venture capital—focused
+            on execution, not pedigree.
           </p>
           <ol className="mt-16 border-t border-forest/15">
             {standards.map((item) => (
@@ -192,9 +193,9 @@ export default function Home() {
 
       <section id="path" className="bg-forest text-cream">
         <div className={`${wrap} py-24 md:py-32`}>
-          <Eyebrow tone="forest">The network</Eyebrow>
+          <Eyebrow tone="forest">How it works</Eyebrow>
           <h2 className="display mt-6 max-w-3xl text-[clamp(2.7rem,5vw,4.5rem)] text-pretty">
-            One line, from the work to the capital.
+            A direct path from product to capital.
           </h2>
           <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
             <div
@@ -232,7 +233,7 @@ export default function Home() {
           </ol>
           <div className="mt-12">
             <ButtonLink href="/apply" tone="gold">
-              Start an application
+              Start your application
             </ButtonLink>
           </div>
         </div>
@@ -240,13 +241,14 @@ export default function Home() {
 
       <section id="attention" className="bg-cream">
         <div className={`${wrap} py-24 md:py-32`}>
-          <Eyebrow>Attention</Eyebrow>
+          <Eyebrow>Focus areas</Eyebrow>
           <h2 className="display mt-6 max-w-3xl text-[clamp(2.6rem,5vw,4.4rem)]">
-            Where we pay attention.
+            Sectors we invest in.
           </h2>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-forest/80">
-            Sector is a map, not a gate. A company outside this list is still
-            welcome. The work decides.
+            These are areas we follow closely, not strict boundaries. If you are
+            building something compelling outside this list, we still want to
+            hear from you.
           </p>
           <ul className="mt-14 grid border-t border-forest/15 sm:grid-cols-2">
             {sectors.map((sector) => (
@@ -279,22 +281,22 @@ export default function Home() {
           </h2>
           <div className="mt-8 max-w-xl space-y-5 text-base leading-7 text-forest/80">
             <p>
-              Funding Network is the founder community. {site.partner} is the
-              venture firm we are partnered with, an early-stage practice active
-              in India and the United States.
+              Funding Network is our founder community. {site.partner} is our
+              venture capital partner—a leading early-stage firm investing
+              across India and the United States.
             </p>
             <p>
-              Founders come here to be read. When a company is ready for that
-              firm, this is the introduction. The names stay distinct on
-              purpose. One is the door. One is the partnership on the other
-              side of it.
+              Founders apply here to get in front of real decision-makers. When
+              a company is ready for institutional capital, we facilitate a
+              direct introduction. Funding Network is the front door;{" "}
+              {site.partner} is the partnership behind it.
             </p>
           </div>
           <Link
             href="/thesis"
             className="mt-10 inline-block text-sm tracking-[0.14em] text-forest uppercase underline decoration-gold underline-offset-[6px]"
           >
-            Read the thesis
+            Read our thesis
           </Link>
         </div>
         <div className="flex flex-col justify-between bg-forest px-6 py-16 text-cream md:px-12 md:py-20 lg:px-16">
@@ -308,9 +310,9 @@ export default function Home() {
             </p>
             <hr className="rule mt-8 max-w-xs" />
             <ul className="mt-8 space-y-3 text-base text-cream/80">
-              <li>Early-stage venture</li>
-              <li>India and the United States</li>
-              <li>Founders already at the work</li>
+              <li>Early-stage venture capital</li>
+              <li>Active across India and the United States</li>
+              <li>Backing high-conviction founders</li>
             </ul>
           </div>
           <p className="text-[0.72rem] tracking-[0.18em] text-cream/70 uppercase">
@@ -321,13 +323,13 @@ export default function Home() {
 
       <section className="border-t border-forest/10 bg-cream">
         <div className={`${wrap} py-24 md:py-36`}>
-          <Eyebrow>The invitation</Eyebrow>
+          <Eyebrow>Get in touch</Eyebrow>
           <h2 className="display mt-6 max-w-4xl text-[clamp(3rem,6vw,5.4rem)] text-pretty">
-            If the work is real, write to us.
+            Building something real? Let&apos;s talk.
           </h2>
           <p className="mt-8 max-w-xl text-lg leading-8 text-forest/80">
-            The application is a letter. It takes a few minutes. We read every
-            one.
+            Our application takes just a few minutes, and we read every single
+            submission.
           </p>
           <div className="mt-8 flex flex-col gap-3 text-base">
             <a

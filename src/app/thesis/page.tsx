@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Thesis",
   description:
-    "Funding Network funds the work: young founders with something already in the world, in partnership with Nexus Venture Partners.",
+    "Funding Network backs ambitious young founders with real execution, in partnership with Nexus Venture Partners.",
 };
 
 export default function ThesisPage() {
@@ -14,9 +14,9 @@ export default function ThesisPage() {
     <article>
       <header className="bg-forest text-cream">
         <div className="mx-auto max-w-3xl px-6 pt-32 pb-20 md:px-10 md:pt-40 md:pb-28">
-          <Eyebrow tone="forest">A letter to founders</Eyebrow>
+          <Eyebrow tone="forest">Our thesis</Eyebrow>
           <h1 className="display mt-6 text-[clamp(3.4rem,7vw,6.2rem)] text-pretty">
-            We fund the work.
+            We back execution.
           </h1>
           <hr className="rule mt-10 max-w-xs" />
           <p className="mt-6 text-gold">In partnership with {site.partner}</p>
@@ -27,55 +27,58 @@ export default function ThesisPage() {
         <div className="mx-auto max-w-[40rem] px-6 py-16 md:py-24">
           <div className="space-y-7 text-[1.125rem] leading-8 text-forest/85">
             <p>
-              There is a founder we are looking for. They are young, or they
-              are new to this, and they are already tired in the useful way:
-              the product is in someone&apos;s hands, the week has a shape, and
-              the problem is no longer theoretical.
+              We are looking for a specific kind of founder: ambitious,
+              relentless, and already in motion. You may be young or building
+              your first company, but your product is already taking shape and
+              you are solving a real problem for real users.
             </p>
             <p>
-              Funding Network exists for that person. It is a founder community
-              with one job: to connect serious early companies with venture
-              capital. We are partnered with {site.partner}. That partnership
-              is the reason the door is worth walking through.
+              Funding Network was built for you. We are a founder community with
+              one clear mission: connecting high-potential early-stage companies
+              directly with venture capital. Our partnership with {site.partner}{" "}
+              gives standout founders a direct path to institutional backing.
             </p>
             <p>
-              Youth is welcome here. The work is what we fund. A founder at the
-              start, with customers, is who this room was built for. Potential
-              with nothing in the world can wait.
+              We welcome young and first-time founders, regardless of background
+              or pedigree. What matters is the work. If you are building
+              something real and pushing forward every day, you belong here.
             </p>
-            <p>What we need to see is plain.</p>
+            <p>What we look for is straightforward.</p>
             <p>
-              Something in the world. A product a person can use. A customer
-              who stayed. Revenue, if you have it. A prototype, if that is the
-              honest stage, as long as it proves you can build the thing you
-              describe. A market you can explain in your own words.
+              We want to see tangible progress: a product people can use, early
+              customers who keep coming back, initial revenue, or a working
+              prototype that proves you can build what you envision—paired with
+              a clear understanding of your market.
             </p>
           </div>
 
           <blockquote className="pull my-14 text-[clamp(1.8rem,3vw,2.45rem)] text-forest">
-            Wealth is a reasonable thing to want. It follows the company. It
-            does not replace it.
+            Great outcomes are built on great companies. Focus on creating
+            lasting value, and the returns will follow.
           </blockquote>
 
           <div className="space-y-7 text-[1.125rem] leading-8 text-forest/85">
             <p>
-              We are ambitious about outcomes. This network is for companies
-              that can become large: large enough to change a founder&apos;s
-              life, and large enough to return capital properly. The company is
-              the strategy.
+              We are unapologetically ambitious about scale. Funding Network is
+              designed for founders aiming to build category-defining
+              businesses—companies large enough to transform industries and
+              generate meaningful venture returns.
             </p>
             <p>
-              {site.partner} is an early-stage firm active in India and the
-              United States. When a company that comes through Funding Network
-              belongs in that practice, we make the introduction. When it does
-              not, we say so. A clear answer is part of what we owe you.
+              {site.partner} is a leading early-stage venture firm active across
+              India and the United States. When a company in our network is
+              ready for institutional funding, we make the introduction
+              directly. If it is not the right fit, we will tell you honestly
+              and quickly.
             </p>
             <p>
-              We will ask for plain writing, a conversation, and the truth
-              about what exists today. We keep the meeting we mean to remember.
-              We leave the vocabulary to you.
+              All we ask for is clear writing, an honest look at where you stand
+              today, and a focused conversation about where you are headed.
             </p>
-            <p>If that is the room you have been looking for, write to us.</p>
+            <p>
+              If this sounds like the kind of partner you are looking for, we
+              would love to hear from you.
+            </p>
           </div>
 
           <div className="mt-16 border-t border-gold pt-8">

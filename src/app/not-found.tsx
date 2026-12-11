@@ -10,15 +10,15 @@ export default function NotFound() {
   return (
     <section className="bg-cream">
       <div className="mx-auto flex min-h-[80vh] max-w-3xl flex-col justify-center px-6 pt-32 pb-24">
-        <Eyebrow>Missing page</Eyebrow>
+        <Eyebrow>404</Eyebrow>
         <h1 className="display mt-6 text-[clamp(3rem,6vw,5rem)] text-pretty">
-          This page is not in the network.
+          Page not found.
         </h1>
         <p className="mt-6 max-w-md text-lg leading-8 text-forest/80">
-          The address does not match anything we publish.
+          The page you are looking for does not exist or may have been moved.
         </p>
         <div className="mt-10">
-          <ButtonLink href="/">Back to Funding Network</ButtonLink>
+          <ButtonLink href="/">Return home</ButtonLink>
         </div>
       </div>
     </section>
