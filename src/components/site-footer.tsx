@@ -15,8 +15,8 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-6 max-w-md text-sm leading-6 text-cream/70">
-            A founder community for people already building, in partnership with{" "}
-            {site.partner}.
+            A founder community connecting ambitious entrepreneurs with venture
+            capital, in partnership with {site.partner}.
           </p>
           <p className="mt-6 text-sm text-gold">Powered by {site.partner}</p>
         </div>
@@ -42,10 +42,10 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-gold/20">
         <p className="mx-auto max-w-6xl px-6 py-6 text-xs leading-5 text-cream/65 md:px-10">
-          © 2026 {site.name}. Funding Network introduces founders to venture
-          capital, in partnership with {site.partner}. Nothing on this site is
-          an offer to sell securities, a solicitation, or a promise of
-          investment.
+          © 2026 {site.name}. Funding Network connects founders with venture
+          capital in partnership with {site.partner}. Nothing on this site
+          constitutes an offer to sell securities, a solicitation, or a
+          guarantee of investment.
         </p>
       </div>
     </footer>

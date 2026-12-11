@@ -21,7 +21,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — Founder community`,
+    default: `${site.name} — Connecting Founders with Venture Capital`,
     template: `%s — ${site.name}`,
   },
   description: site.description,
