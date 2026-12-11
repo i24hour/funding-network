@@ -29,30 +29,30 @@ export type ValidApplication = Omit<ApplicationInput, "stage" | "ask" | "website
 export const stageCopy: Record<Stage, { title: string; detail: string }> = {
   building: {
     title: "Building",
-    detail: "Something exists. Customers are still ahead.",
+    detail: "Product in progress, pre-launch.",
   },
   customers: {
-    title: "First customers",
-    detail: "People are using it.",
+    title: "Early users",
+    detail: "Live product with active users.",
   },
   revenue: {
-    title: "Revenue",
-    detail: "Someone is paying.",
+    title: "Generating revenue",
+    detail: "Customers are paying for the product.",
   },
 };
 
 export const askCopy: Record<Ask, { title: string; detail: string }> = {
   capital: {
-    title: "Capital",
-    detail: "You are raising, and you want a path to it.",
+    title: "Raising capital",
+    detail: "Looking for investment to scale.",
   },
   introductions: {
-    title: "Introductions",
-    detail: "You want the right people in the room.",
+    title: "Investor introductions",
+    detail: "Looking to connect with the right backers.",
   },
   conversation: {
-    title: "A first conversation",
-    detail: "You want a straight read before a round.",
+    title: "Initial conversation",
+    detail: "Looking for feedback before raising a round.",
   },
 };
 
@@ -87,27 +87,29 @@ export function validateApplication(
   const building = input.building.trim();
   const done = input.done.trim();
 
-  if (name.length < 2) errors.name = "Add your name.";
-  if (!email) errors.email = "Add an email we can reply to.";
+  if (name.length < 2) errors.name = "Please enter your name.";
+  if (!email) errors.email = "Please enter a reply email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = "That email does not look complete.";
+    errors.email = "Please enter a valid email address.";
   }
-  if (company.length < 2) errors.company = "Name the company.";
-  if (based.length < 2) errors.based = "Tell us where you are based.";
+  if (company.length < 2) errors.company = "Please enter your company name.";
+  if (based.length < 2) errors.based = "Please enter your location.";
 
   const website = normalizeWebsite(input.website);
   if (website === null) {
-    errors.website = "Add a website with a domain, or leave this blank.";
+    errors.website = "Please enter a valid website URL, or leave this blank.";
   }
 
-  if (!isStage(input.stage)) errors.stage = "Choose the stage.";
+  if (!isStage(input.stage)) errors.stage = "Please select your current stage.";
   if (building.length < MIN_PROSE) {
-    errors.building = "Tell us what you are building. A few sentences is enough.";
+    errors.building =
+      "Tell us a bit more about what you are building (at least a few sentences).";
   }
   if (done.length < MIN_PROSE) {
-    errors.done = "Tell us what already exists. A few sentences is enough.";
+    errors.done =
+      "Tell us a bit more about your progress so far (at least a few sentences).";
   }
-  if (!isAsk(input.ask)) errors.ask = "Choose what you are asking for.";
+  if (!isAsk(input.ask)) errors.ask = "Please select how we can help.";
 
   if (
     Object.keys(errors).length > 0 ||
@@ -142,15 +144,15 @@ export function formatApplication(application: ValidApplication): string {
     `Founder: ${application.name}`,
     `Email: ${application.email}`,
     `Company: ${application.company}`,
-    `Based: ${application.based}`,
+    `Location: ${application.based}`,
     application.website ? `Website: ${application.website}` : null,
     `Stage: ${stageCopy[application.stage].title}`,
-    `Asking for: ${askCopy[application.ask].title}`,
+    `How we can help: ${askCopy[application.ask].title}`,
     "",
     "What I am building",
     application.building,
     "",
-    "What already exists",
+    "Traction & progress",
     application.done,
     "",
     "—",

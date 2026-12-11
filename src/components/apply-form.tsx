@@ -129,11 +129,11 @@ export function ApplyForm() {
       <div>
         <Step phase="edit" />
         <h1 className="display mt-6 text-[clamp(3rem,6vw,4.6rem)] text-forest">
-          Write to us.
+          Apply for funding.
         </h1>
         <p className="mt-5 max-w-lg text-base leading-7 text-forest/75">
-          Website is optional. Everything else is the letter. It opens in your
-          email to {site.email}, ready to send.
+          Your website is optional. Fill out the details below to generate your
+          application email to {site.email}.
         </p>
       </div>
 
@@ -144,7 +144,8 @@ export function ApplyForm() {
           role="alert"
           className="scroll-mt-28 border-l-2 border-destructive px-4 py-3 text-sm text-destructive outline-none"
         >
-          A few things are missing before this can be reviewed.
+          Please complete the required fields below before reviewing your
+          application.
         </div>
       ) : null}
 
@@ -179,7 +180,7 @@ export function ApplyForm() {
         />
         <TextField
           id={`${formId}-based`}
-          label="Based"
+          label="Location"
           value={draft.based}
           error={errors.based}
           autoComplete="address-level2"
@@ -219,22 +220,22 @@ export function ApplyForm() {
         label="What you are building"
         value={draft.building}
         error={errors.building}
-        placeholder="What it is, who it is for, and what exists today."
+        placeholder="What is your product, who is it for, and what problem does it solve?"
         onChange={(value) => update("building", value)}
       />
 
       <ProseField
         id={`${formId}-done`}
-        label="What already exists"
+        label="Traction & progress"
         value={draft.done}
         error={errors.done}
-        placeholder="Customers, a prototype, revenue, or the hardest thing you have already shipped."
+        placeholder="Share your customers, revenue, prototype, or the biggest milestone you have shipped so far."
         onChange={(value) => update("done", value)}
       />
 
       <ChoiceField
         id={`${formId}-ask`}
-        legend="What you are asking for"
+        legend="How we can help"
         name={`${formId}-ask`}
         value={draft.ask}
         error={errors.ask}
@@ -463,11 +464,11 @@ function Review({
         tabIndex={-1}
         className="display mt-6 scroll-mt-28 text-[clamp(3rem,6vw,4.6rem)] text-forest outline-none"
       >
-        Your application.
+        Review your application.
       </h1>
       <p className="mt-5 max-w-lg text-base leading-7 text-forest/75">
-        This is the letter. Send it to file the note with Funding Network. If
-        no mail app opens, copy it and send it to {site.email}.
+        Check your details below. Click send to open this in your email app, or
+        copy the text and email it directly to {site.email}.
       </p>
 
       <article className="letter mt-10 border border-forest/15 bg-ivory">
@@ -505,7 +506,7 @@ function Review({
             </div>
             <div>
               <dt className="text-[0.68rem] tracking-[0.16em] text-bronze uppercase">
-                Asking for
+                How we can help
               </dt>
               <dd className="mt-1">{askCopy[application.ask].title}</dd>
             </div>
@@ -525,7 +526,7 @@ function Review({
             {application.building}
           </p>
           <h3 className="mt-8 text-[0.68rem] tracking-[0.16em] text-bronze uppercase">
-            What already exists
+            Traction &amp; progress
           </h3>
           <p className="mt-3 text-base leading-7 whitespace-pre-wrap text-forest">
             {application.done}
@@ -568,15 +569,14 @@ function Review({
 
       {sent ? (
         <p className="mt-5 text-sm leading-6 text-forest/75" role="status">
-          Your email app has the application. Send it to file the note. If
-          nothing opened, copy the letter and send it to {site.email}.
+          Your email app should now be open with your application ready to send.
+          If it did not open, copy the text and send it directly to {site.email}.
         </p>
       ) : null}
       {copyState === "failed" ? (
         <div className="mt-5">
           <p className="text-sm text-destructive">
-            Copy did not go through. Select the letter below and copy it
-            yourself.
+            Could not copy automatically. Please select and copy the text below.
           </p>
           <textarea
             readOnly
